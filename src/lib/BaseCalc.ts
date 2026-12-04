@@ -468,7 +468,6 @@ export default class BaseCalc {
       'Hallowed flail',
       'Silver sickle',
       'Silver sickle (b)',
-      'Emerald sickle',
       'Emerald sickle (b)',
       'Enchanted emerald sickle (b)',
       'Ruby sickle (b)',
