@@ -1,5 +1,134 @@
 [
   {
+    "id": 16990,
+    "name": "2Fast4U",
+    "version": "1",
+    "image": "2Fast4U.png",
+    "level": 86,
+    "speed": 2,
+    "style": null,
+    "size": 1,
+    "max_hit": 0,
+    "skills": {
+      "atk": 99,
+      "def": 1,
+      "hp": 30,
+      "magic": 99,
+      "ranged": 99,
+      "str": 0
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
+  },
+  {
+    "id": 16991,
+    "name": "2Fast4U",
+    "version": "2",
+    "image": "2Fast4U.png",
+    "level": 89,
+    "speed": 2,
+    "style": null,
+    "size": 1,
+    "max_hit": 0,
+    "skills": {
+      "atk": 99,
+      "def": 1,
+      "hp": 99,
+      "magic": 99,
+      "ranged": 99,
+      "str": 0
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
+  },
+  {
+    "id": 16992,
+    "name": "2Fast4U",
+    "version": "3",
+    "image": "2Fast4U.png",
+    "level": 90,
+    "speed": 2,
+    "style": null,
+    "size": 1,
+    "max_hit": 0,
+    "skills": {
+      "atk": 99,
+      "def": 1,
+      "hp": 99,
+      "magic": 99,
+      "ranged": 99,
+      "str": 0
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
+  },
+  {
     "id": 15165,
     "name": "A corpse",
     "version": "",
@@ -2597,6 +2726,54 @@
     }
   },
   {
+    "id": 16919,
+    "name": "Ancient Banshee",
+    "version": "",
+    "image": "Ancient Banshee.png",
+    "level": 113,
+    "speed": 4,
+    "style": [
+      "Magic"
+    ],
+    "size": 2,
+    "max_hit": "7",
+    "skills": {
+      "atk": 120,
+      "def": 60,
+      "hp": 120,
+      "magic": 60,
+      "ranged": 1,
+      "str": 90
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 15,
+      "magic": 0,
+      "heavy": 15,
+      "standard": 15,
+      "light": 15,
+      "slash": 15,
+      "stab": 15
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": {
+      "element": "air",
+      "severity": 25
+    }
+  },
+  {
     "id": 14520,
     "name": "Ancient Custodian",
     "version": "",
@@ -4093,6 +4270,206 @@
     }
   },
   {
+    "id": 16653,
+    "name": "Animated Sword",
+    "version": "Armadylean",
+    "image": "Animated Sword.png",
+    "level": 0,
+    "speed": -1,
+    "style": [
+      "None"
+    ],
+    "size": 3,
+    "max_hit": "70",
+    "skills": {
+      "atk": 1,
+      "def": 115,
+      "hp": 120,
+      "magic": 90,
+      "ranged": 1,
+      "str": 1
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 100,
+      "magic": 100,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 100,
+      "stab": 100
+    },
+    "attributes": [
+      "flying"
+    ],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": {
+      "element": "air",
+      "severity": 125
+    }
+  },
+  {
+    "id": 16653,
+    "name": "Animated Sword",
+    "version": "Bandosian",
+    "image": "Animated Sword.png",
+    "level": 0,
+    "speed": -1,
+    "style": [
+      "None"
+    ],
+    "size": 3,
+    "max_hit": "70",
+    "skills": {
+      "atk": 1,
+      "def": 115,
+      "hp": 120,
+      "magic": 90,
+      "ranged": 1,
+      "str": 1
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 100,
+      "magic": 100,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 100,
+      "stab": 100
+    },
+    "attributes": [
+      "flying"
+    ],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": {
+      "element": "air",
+      "severity": 125
+    }
+  },
+  {
+    "id": 16653,
+    "name": "Animated Sword",
+    "version": "Guthixian",
+    "image": "Animated Sword.png",
+    "level": 0,
+    "speed": -1,
+    "style": [
+      "None"
+    ],
+    "size": 3,
+    "max_hit": "70",
+    "skills": {
+      "atk": 1,
+      "def": 115,
+      "hp": 120,
+      "magic": 90,
+      "ranged": 1,
+      "str": 1
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 100,
+      "magic": 100,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 100,
+      "stab": 100
+    },
+    "attributes": [
+      "flying"
+    ],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": {
+      "element": "air",
+      "severity": 125
+    }
+  },
+  {
+    "id": 16653,
+    "name": "Animated Sword",
+    "version": "Zamorakian",
+    "image": "Animated Sword.png",
+    "level": 0,
+    "speed": -1,
+    "style": [
+      "None"
+    ],
+    "size": 3,
+    "max_hit": "70",
+    "skills": {
+      "atk": 1,
+      "def": 115,
+      "hp": 120,
+      "magic": 90,
+      "ranged": 1,
+      "str": 1
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 100,
+      "magic": 100,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 100,
+      "stab": 100
+    },
+    "attributes": [
+      "flying"
+    ],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": {
+      "element": "air",
+      "severity": 125
+    }
+  },
+  {
     "id": 3285,
     "name": "Anja",
     "version": "",
@@ -5011,10 +5388,10 @@
     }
   },
   {
-    "id": 16659,
+    "id": 16660,
     "name": "Archive Guardian",
     "version": "Grounded",
-    "image": "Archive Guardian.png",
+    "image": "Archive Guardian (grounded).png",
     "level": 984,
     "speed": 5,
     "style": [
@@ -5057,6 +5434,49 @@
       "element": "fire",
       "severity": 80
     }
+  },
+  {
+    "id": 16905,
+    "name": "Archmage Sedridor",
+    "version": "In Combat",
+    "image": "Archmage Sedridor.png",
+    "level": 7,
+    "speed": 5,
+    "style": null,
+    "size": 1,
+    "max_hit": 0,
+    "skills": {
+      "atk": 0,
+      "def": 0,
+      "hp": 10,
+      "magic": 0,
+      "ranged": 0,
+      "str": 0
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
   },
   {
     "id": 9246,
@@ -9925,6 +10345,51 @@
       "light": 4,
       "slash": 8,
       "stab": 4
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
+  },
+  {
+    "id": 16893,
+    "name": "Bandit cactus cultivator",
+    "version": "",
+    "image": "Bandit cactus cultivator.png",
+    "level": 57,
+    "speed": 4,
+    "style": [
+      "Crush"
+    ],
+    "size": 1,
+    "max_hit": "6",
+    "skills": {
+      "atk": 50,
+      "def": 50,
+      "hp": 50,
+      "magic": 1,
+      "ranged": 1,
+      "str": 50
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
     },
     "attributes": [],
     "immunities": {
@@ -15478,10 +15943,10 @@
     "level": 77,
     "speed": 5,
     "style": [
-      "Crush"
+      "Ranged"
     ],
     "size": 1,
-    "max_hit": "11",
+    "max_hit": "19",
     "skills": {
       "atk": 55,
       "def": 65,
@@ -16339,10 +16804,10 @@
     "level": 77,
     "speed": 5,
     "style": [
-      "Crush"
+      "Ranged"
     ],
     "size": 1,
-    "max_hit": "11",
+    "max_hit": "19",
     "skills": {
       "atk": 55,
       "def": 65,
@@ -16530,11 +16995,11 @@
       "Crush"
     ],
     "size": 4,
-    "max_hit": 0,
+    "max_hit": "31 (Drum beat)",
     "skills": {
       "atk": 200,
       "def": 300,
-      "hp": 1500,
+      "hp": 1650,
       "magic": 90,
       "ranged": 200,
       "str": 200
@@ -18831,10 +19296,10 @@
     "level": 95,
     "speed": 5,
     "style": [
-      "Crush"
+      "Ranged"
     ],
     "size": 1,
-    "max_hit": "11",
+    "max_hit": "19",
     "skills": {
       "atk": 55,
       "def": 75,
@@ -18876,10 +19341,10 @@
     "level": 95,
     "speed": 5,
     "style": [
-      "Crush"
+      "Ranged"
     ],
     "size": 1,
-    "max_hit": "11",
+    "max_hit": "19",
     "skills": {
       "atk": 55,
       "def": 75,
@@ -22289,6 +22754,49 @@
     "weakness": null
   },
   {
+    "id": 16984,
+    "name": "Combo Cameron",
+    "version": "",
+    "image": "Combo Cameron.png",
+    "level": 126,
+    "speed": 4,
+    "style": null,
+    "size": 1,
+    "max_hit": 0,
+    "skills": {
+      "atk": 99,
+      "def": 99,
+      "hp": 99,
+      "magic": 99,
+      "ranged": 99,
+      "str": 0
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
+  },
+  {
     "id": 2205,
     "name": "Commander Zilyana",
     "version": "",
@@ -22567,7 +23075,7 @@
     "id": 16688,
     "name": "Corpse (Xarth)",
     "version": "Doused",
-    "image": "Corpse (Xarth).png",
+    "image": "Corpse (Xarth, doused).png",
     "level": 89,
     "speed": 0,
     "style": [
@@ -30315,7 +30823,7 @@
       "Magic"
     ],
     "size": 1,
-    "max_hit": "19",
+    "max_hit": "19 (Melee)",
     "skills": {
       "atk": 99,
       "def": 99,
@@ -30690,6 +31198,49 @@
       "element": "air",
       "severity": 50
     }
+  },
+  {
+    "id": 16989,
+    "name": "DharokFan",
+    "version": "",
+    "image": "DharokFan.png",
+    "level": 126,
+    "speed": 7,
+    "style": null,
+    "size": 1,
+    "max_hit": 0,
+    "skills": {
+      "atk": 99,
+      "def": 1,
+      "hp": 99,
+      "magic": 0,
+      "ranged": 0,
+      "str": 0
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
   },
   {
     "id": 15171,
@@ -38350,12 +38901,12 @@
       "str": 150
     },
     "offensive": {
-      "atk": 0,
+      "atk": 280,
       "magic": 250,
-      "magic_str": 0,
+      "magic_str": 30,
       "ranged": 0,
       "ranged_str": 0,
-      "str": 0
+      "str": 80
     },
     "defensive": {
       "flat_armour": 0,
@@ -38421,7 +38972,10 @@
       "burn": null
     },
     "is_slayer_monster": false,
-    "weakness": null
+    "weakness": {
+      "element": "water",
+      "severity": 30
+    }
   },
   {
     "id": 4115,
@@ -39300,6 +39854,51 @@
       "burn": null
     },
     "is_slayer_monster": true,
+    "weakness": null
+  },
+  {
+    "id": 16890,
+    "name": "Fermenter of chaos",
+    "version": "",
+    "image": "Fermenter of chaos.png",
+    "level": 53,
+    "speed": 4,
+    "style": [
+      "Slash"
+    ],
+    "size": 1,
+    "max_hit": "6",
+    "skills": {
+      "atk": 45,
+      "def": 30,
+      "hp": 60,
+      "magic": 50,
+      "ranged": 1,
+      "str": 50
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
     "weakness": null
   },
   {
@@ -41841,7 +42440,7 @@
       "Magic"
     ],
     "size": 1,
-    "max_hit": "12 total",
+    "max_hit": "12",
     "skills": {
       "atk": 1,
       "def": 40,
@@ -42493,6 +43092,51 @@
       "light": 0,
       "slash": 0,
       "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
+  },
+  {
+    "id": 16892,
+    "name": "Gardener of Armadyl",
+    "version": "",
+    "image": "Gardener of Armadyl.png",
+    "level": 64,
+    "speed": 4,
+    "style": [
+      "Stab"
+    ],
+    "size": 1,
+    "max_hit": "5",
+    "skills": {
+      "atk": 45,
+      "def": 50,
+      "hp": 90,
+      "magic": 50,
+      "ranged": 1,
+      "str": 45
+    },
+    "offensive": {
+      "atk": 30,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 55,
+      "magic": 55,
+      "heavy": 55,
+      "standard": 55,
+      "light": 55,
+      "slash": 55,
+      "stab": 55
     },
     "attributes": [],
     "immunities": {
@@ -48124,6 +48768,51 @@
       "burn": null
     },
     "is_slayer_monster": true,
+    "weakness": null
+  },
+  {
+    "id": 16891,
+    "name": "Goblin meat tenderiser",
+    "version": "",
+    "image": "Goblin meat tenderiser.png",
+    "level": 50,
+    "speed": 6,
+    "style": [
+      "Crush"
+    ],
+    "size": 1,
+    "max_hit": "19",
+    "skills": {
+      "atk": 30,
+      "def": 30,
+      "hp": 50,
+      "magic": 1,
+      "ranged": 1,
+      "str": 65
+    },
+    "offensive": {
+      "atk": 40,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 100
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
     "weakness": null
   },
   {
@@ -60035,30 +60724,30 @@
   },
   {
     "id": 16650,
-    "name": "Imp (Dagon'hai Trio)",
+    "name": "Imp (The Dagon'hai)",
     "version": "",
     "image": "Imp (Dagon'hai Trio).png",
     "level": 168,
-    "speed": 0,
+    "speed": 4,
     "style": [
       "Melee"
     ],
     "size": 1,
-    "max_hit": 0,
+    "max_hit": "20",
     "skills": {
-      "atk": 0,
-      "def": 0,
+      "atk": 250,
+      "def": 50,
       "hp": 44,
-      "magic": 0,
-      "ranged": 0,
-      "str": 0
+      "magic": 125,
+      "ranged": 66,
+      "str": 195
     },
     "offensive": {
-      "atk": 0,
+      "atk": 150,
       "magic": 0,
-      "magic_str": 0,
-      "ranged": 0,
-      "ranged_str": 0,
+      "magic_str": 1,
+      "ranged": 1,
+      "ranged_str": 6,
       "str": 0
     },
     "defensive": {
@@ -60071,12 +60760,17 @@
       "slash": 0,
       "stab": 0
     },
-    "attributes": [],
+    "attributes": [
+      "demon"
+    ],
     "immunities": {
       "burn": null
     },
     "is_slayer_monster": false,
-    "weakness": null
+    "weakness": {
+      "element": "water",
+      "severity": 50
+    }
   },
   {
     "id": 3355,
@@ -60313,6 +61007,54 @@
     },
     "is_slayer_monster": false,
     "weakness": null
+  },
+  {
+    "id": 16662,
+    "name": "Inert Guardian",
+    "version": "",
+    "image": "Inert Guardian.png",
+    "level": 0,
+    "speed": -1,
+    "style": [
+      "None"
+    ],
+    "size": 2,
+    "max_hit": "0",
+    "skills": {
+      "atk": 1,
+      "def": 50,
+      "hp": 150,
+      "magic": 50,
+      "ranged": 1,
+      "str": 1
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": -4,
+      "crush": -20,
+      "magic": -20,
+      "heavy": -20,
+      "standard": 20,
+      "light": 0,
+      "slash": 20,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": {
+      "element": "earth",
+      "severity": 100
+    }
   },
   {
     "id": 443,
@@ -65001,7 +65743,7 @@
       "Stab"
     ],
     "size": 5,
-    "max_hit": "52 (Magic)",
+    "max_hit": "49 (Magic)",
     "skills": {
       "atk": 320,
       "def": 240,
@@ -68038,6 +68780,51 @@
     "weakness": null
   },
   {
+    "id": 16883,
+    "name": "Leech (A Shell of a Friend)",
+    "version": "",
+    "image": "Leech (A Shell of a Friend).png",
+    "level": 39,
+    "speed": 4,
+    "style": [
+      "Stab"
+    ],
+    "size": 1,
+    "max_hit": "3",
+    "skills": {
+      "atk": 80,
+      "def": 1,
+      "hp": 25,
+      "magic": 1,
+      "ranged": 1,
+      "str": 20
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
+  },
+  {
     "id": 3943,
     "name": "Lensa",
     "version": "",
@@ -69634,6 +70421,49 @@
     "weakness": null
   },
   {
+    "id": 16903,
+    "name": "Lost Soul",
+    "version": "Rag and Bone Man III",
+    "image": "Lost Soul.png",
+    "level": 10,
+    "speed": 4,
+    "style": null,
+    "size": 1,
+    "max_hit": 0,
+    "skills": {
+      "atk": 0,
+      "def": 0,
+      "hp": 5,
+      "magic": 0,
+      "ranged": 0,
+      "str": 0
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
+  },
+  {
     "id": 16204,
     "name": "Lowerniel Drakan",
     "version": "",
@@ -70007,7 +70837,7 @@
       "Magic"
     ],
     "size": 3,
-    "max_hit": "31",
+    "max_hit": "32",
     "skills": {
       "atk": 150,
       "def": 175,
@@ -70058,7 +70888,7 @@
       "Magic"
     ],
     "size": 3,
-    "max_hit": "31",
+    "max_hit": "32",
     "skills": {
       "atk": 100,
       "def": 125,
@@ -73127,10 +73957,10 @@
     "level": 77,
     "speed": 5,
     "style": [
-      "Crush"
+      "Ranged"
     ],
     "size": 1,
-    "max_hit": "11",
+    "max_hit": "19",
     "skills": {
       "atk": 55,
       "def": 65,
@@ -73420,7 +74250,7 @@
       "Magic"
     ],
     "size": 1,
-    "max_hit": "5",
+    "max_hit": "2 (Melee)",
     "skills": {
       "atk": 8,
       "def": 12,
@@ -73558,7 +74388,7 @@
       "Magic"
     ],
     "size": 1,
-    "max_hit": "5",
+    "max_hit": "2 (Melee)",
     "skills": {
       "atk": 8,
       "def": 12,
@@ -76759,10 +77589,10 @@
     "level": 77,
     "speed": 5,
     "style": [
-      "Crush"
+      "Ranged"
     ],
     "size": 1,
-    "max_hit": "11",
+    "max_hit": "19",
     "skills": {
       "atk": 55,
       "def": 65,
@@ -81207,10 +82037,10 @@
     "level": 77,
     "speed": 5,
     "style": [
-      "Crush"
+      "Ranged"
     ],
     "size": 1,
-    "max_hit": "11",
+    "max_hit": "19",
     "skills": {
       "atk": 55,
       "def": 65,
@@ -88554,7 +89384,7 @@
     "style": [
       "Magic"
     ],
-    "size": 2,
+    "size": 3,
     "max_hit": "10",
     "skills": {
       "atk": 1,
@@ -89165,6 +89995,55 @@
     },
     "is_slayer_monster": false,
     "weakness": null
+  },
+  {
+    "id": 16944,
+    "name": "Ræun",
+    "version": "",
+    "image": "Ræun.png",
+    "level": 376,
+    "speed": 4,
+    "style": [
+      "Melee",
+      "Magic"
+    ],
+    "size": 1,
+    "max_hit": "23 (Melee)",
+    "skills": {
+      "atk": 130,
+      "def": 265,
+      "hp": 1250,
+      "magic": 150,
+      "ranged": 250,
+      "str": 200
+    },
+    "offensive": {
+      "atk": 180,
+      "magic": 280,
+      "magic_str": 180,
+      "ranged": 0,
+      "ranged_str": 5,
+      "str": 5
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 50,
+      "magic": 255,
+      "heavy": 255,
+      "standard": 275,
+      "light": 275,
+      "slash": 40,
+      "stab": 60
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": "Strong"
+    },
+    "is_slayer_monster": false,
+    "weakness": {
+      "element": "air",
+      "severity": 25
+    }
   },
   {
     "id": 3674,
@@ -97098,6 +97977,57 @@
     }
   },
   {
+    "id": 16917,
+    "name": "Shade",
+    "version": "Ancient asylum",
+    "image": "Shade (Ancient asylum).png",
+    "level": 102,
+    "speed": 4,
+    "style": [
+      "Crush"
+    ],
+    "size": 1,
+    "max_hit": "8",
+    "skills": {
+      "atk": 130,
+      "def": 60,
+      "hp": 90,
+      "magic": 60,
+      "ranged": 1,
+      "str": 70
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": -3,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [
+      "undead",
+      "spectral"
+    ],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": true,
+    "weakness": {
+      "element": "air",
+      "severity": 40
+    }
+  },
+  {
     "id": 7258,
     "name": "Shade",
     "version": "Catacombs of Kourend",
@@ -98573,6 +99503,51 @@
     "weakness": null
   },
   {
+    "id": 16889,
+    "name": "Sir Loin",
+    "version": "",
+    "image": "Sir Loin.png",
+    "level": 52,
+    "speed": 7,
+    "style": [
+      "Crush"
+    ],
+    "size": 1,
+    "max_hit": "9",
+    "skills": {
+      "atk": 40,
+      "def": 40,
+      "hp": 65,
+      "magic": 1,
+      "ranged": 1,
+      "str": 40
+    },
+    "offensive": {
+      "atk": 55,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 50
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 100,
+      "magic": -11,
+      "heavy": 75,
+      "standard": 85,
+      "light": 75,
+      "slash": 100,
+      "stab": 100
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
+  },
+  {
     "id": 4342,
     "name": "Sir Lucan",
     "version": "",
@@ -98796,6 +99771,100 @@
     },
     "is_slayer_monster": false,
     "weakness": null
+  },
+  {
+    "id": 16923,
+    "name": "Skeletal Hand",
+    "version": "",
+    "image": "Skeletal Hand.png",
+    "level": 71,
+    "speed": 4,
+    "style": [
+      "Crush"
+    ],
+    "size": 2,
+    "max_hit": "2",
+    "skills": {
+      "atk": 250,
+      "def": 1,
+      "hp": 15,
+      "magic": 1,
+      "ranged": 1,
+      "str": 8
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": true,
+    "weakness": null
+  },
+  {
+    "id": 16912,
+    "name": "Skeletal Horror",
+    "version": "",
+    "image": "Skeletal Horror.png",
+    "level": 220,
+    "speed": 6,
+    "style": [
+      "Melee",
+      "Magic"
+    ],
+    "size": 3,
+    "max_hit": "22",
+    "skills": {
+      "atk": 120,
+      "def": 50,
+      "hp": 300,
+      "magic": 150,
+      "ranged": 0,
+      "str": 100
+    },
+    "offensive": {
+      "atk": 40,
+      "magic": 120,
+      "magic_str": 15,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 5
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 10,
+      "magic": 140,
+      "heavy": 120,
+      "standard": 120,
+      "light": 120,
+      "slash": 80,
+      "stab": 120
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": {
+      "element": "earth",
+      "severity": 30
+    }
   },
   {
     "id": 3615,
@@ -101520,6 +102589,150 @@
     }
   },
   {
+    "id": 16933,
+    "name": "Skeleton captain",
+    "version": "Melee",
+    "image": "Skeleton_captain_128,_1.png",
+    "level": 128,
+    "speed": 4,
+    "style": [
+      "Crush"
+    ],
+    "size": 1,
+    "max_hit": "15",
+    "skills": {
+      "atk": 80,
+      "def": 50,
+      "hp": 100,
+      "magic": 1,
+      "ranged": 1,
+      "str": 70
+    },
+    "offensive": {
+      "atk": 9,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 15
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 2,
+      "magic": -3,
+      "heavy": 2,
+      "standard": 2,
+      "light": 2,
+      "slash": 3,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": true,
+    "weakness": {
+      "element": "earth",
+      "severity": 35
+    }
+  },
+  {
+    "id": 16937,
+    "name": "Skeleton captain",
+    "version": "Melee (Shield)",
+    "image": "Skeleton_captain_128,_2.png",
+    "level": 128,
+    "speed": 4,
+    "style": [
+      "Ranged"
+    ],
+    "size": 1,
+    "max_hit": "15",
+    "skills": {
+      "atk": 80,
+      "def": 50,
+      "hp": 100,
+      "magic": 1,
+      "ranged": 1,
+      "str": 70
+    },
+    "offensive": {
+      "atk": 9,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 15
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 2,
+      "magic": -3,
+      "heavy": 2,
+      "standard": 2,
+      "light": 2,
+      "slash": 3,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": true,
+    "weakness": {
+      "element": "earth",
+      "severity": 35
+    }
+  },
+  {
+    "id": 16935,
+    "name": "Skeleton captain",
+    "version": "Ranged",
+    "image": "Skeleton captain (ranged).png",
+    "level": 113,
+    "speed": 4,
+    "style": [
+      "Ranged"
+    ],
+    "size": 1,
+    "max_hit": "14",
+    "skills": {
+      "atk": 1,
+      "def": 90,
+      "hp": 100,
+      "magic": 1,
+      "ranged": 135,
+      "str": 1
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 2,
+      "magic": -3,
+      "heavy": 2,
+      "standard": 2,
+      "light": 2,
+      "slash": 3,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": true,
+    "weakness": {
+      "element": "earth",
+      "severity": 35
+    }
+  },
+  {
     "id": 3358,
     "name": "Skeleton Champion",
     "version": "",
@@ -101566,6 +102779,106 @@
     "is_slayer_monster": false,
     "weakness": {
       "element": "air",
+      "severity": 35
+    }
+  },
+  {
+    "id": 16974,
+    "name": "Skeleton Fremennik (The Graveyard)",
+    "version": "Level 65",
+    "image": "Skeleton Fremennik (Level 65).png",
+    "level": 65,
+    "speed": 4,
+    "style": [
+      "Ranged"
+    ],
+    "size": 1,
+    "max_hit": "9",
+    "skills": {
+      "atk": 1,
+      "def": 50,
+      "hp": 55,
+      "magic": 1,
+      "ranged": 80,
+      "str": 1
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 15,
+      "magic": -4,
+      "heavy": 15,
+      "standard": 15,
+      "light": 15,
+      "slash": 18,
+      "stab": 14
+    },
+    "attributes": [
+      "undead"
+    ],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": true,
+    "weakness": {
+      "element": "earth",
+      "severity": 35
+    }
+  },
+  {
+    "id": 16971,
+    "name": "Skeleton Fremennik (The Graveyard)",
+    "version": "Level 76",
+    "image": "Skeleton Fremennik (Level 76).png",
+    "level": 76,
+    "speed": 4,
+    "style": [
+      "Crush"
+    ],
+    "size": 1,
+    "max_hit": "11",
+    "skills": {
+      "atk": 80,
+      "def": 50,
+      "hp": 60,
+      "magic": 1,
+      "ranged": 1,
+      "str": 70
+    },
+    "offensive": {
+      "atk": 50,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 23
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 15,
+      "magic": -4,
+      "heavy": 15,
+      "standard": 15,
+      "light": 15,
+      "slash": 18,
+      "stab": 14
+    },
+    "attributes": [
+      "undead"
+    ],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": true,
+    "weakness": {
+      "element": "earth",
       "severity": 35
     }
   },
@@ -104768,6 +106081,51 @@
       "light": -40,
       "slash": -40,
       "stab": -40
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
+  },
+  {
+    "id": 16885,
+    "name": "SnelmLover500",
+    "version": "",
+    "image": "SnelmLover500.png",
+    "level": 50,
+    "speed": 4,
+    "style": [
+      "Slash"
+    ],
+    "size": 1,
+    "max_hit": "6",
+    "skills": {
+      "atk": 50,
+      "def": 35,
+      "hp": 35,
+      "magic": 10,
+      "ranged": 1,
+      "str": 50
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 10,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 20,
+      "stab": 20
     },
     "attributes": [],
     "immunities": {
@@ -110733,6 +112091,49 @@
     }
   },
   {
+    "id": 16988,
+    "name": "TankTester",
+    "version": "",
+    "image": "TankTester.png",
+    "level": 126,
+    "speed": 6,
+    "style": null,
+    "size": 1,
+    "max_hit": 0,
+    "skills": {
+      "atk": 99,
+      "def": 1,
+      "hp": 20,
+      "magic": 0,
+      "ranged": 0,
+      "str": 0
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
+  },
+  {
     "id": 7804,
     "name": "Tar Monster",
     "version": "",
@@ -113080,7 +114481,7 @@
     "skills": {
       "atk": 1,
       "def": 220,
-      "hp": 600,
+      "hp": 650,
       "magic": 185,
       "ranged": 185,
       "str": 1
@@ -114818,7 +116219,7 @@
       "def": 40,
       "hp": 37,
       "magic": 1,
-      "ranged": 1,
+      "ranged": 20,
       "str": 41
     },
     "offensive": {
@@ -114864,7 +116265,7 @@
       "def": 40,
       "hp": 37,
       "magic": 1,
-      "ranged": 1,
+      "ranged": 20,
       "str": 41
     },
     "offensive": {
@@ -114910,7 +116311,7 @@
       "def": 40,
       "hp": 37,
       "magic": 1,
-      "ranged": 1,
+      "ranged": 20,
       "str": 41
     },
     "offensive": {
@@ -115503,7 +116904,10 @@
       "burn": null
     },
     "is_slayer_monster": false,
-    "weakness": null
+    "weakness": {
+      "element": "air",
+      "severity": 20
+    }
   },
   {
     "id": 3959,
@@ -119028,9 +120432,7 @@
       "slash": 15,
       "stab": 12
     },
-    "attributes": [
-      "undead"
-    ],
+    "attributes": [],
     "immunities": {
       "burn": null
     },
@@ -120356,6 +121758,49 @@
       "element": "air",
       "severity": 40
     }
+  },
+  {
+    "id": 16993,
+    "name": "UrSpadeIsMine",
+    "version": "",
+    "image": "UrSpadeIsMine.png",
+    "level": 126,
+    "speed": 4,
+    "style": null,
+    "size": 1,
+    "max_hit": 0,
+    "skills": {
+      "atk": 99,
+      "def": 75,
+      "hp": 99,
+      "magic": 99,
+      "ranged": 99,
+      "str": 0
+    },
+    "offensive": {
+      "atk": 0,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 0
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 0,
+      "magic": 0,
+      "heavy": 0,
+      "standard": 0,
+      "light": 0,
+      "slash": 0,
+      "stab": 0
+    },
+    "attributes": [],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": false,
+    "weakness": null
   },
   {
     "id": 5260,
@@ -123066,12 +124511,12 @@
     "version": "",
     "image": "Void Augmenter.png",
     "level": 138,
-    "speed": 4,
+    "speed": -1,
     "style": [
-      "Crush"
+      "Does not attack"
     ],
     "size": 1,
-    "max_hit": "1",
+    "max_hit": "Does not attack",
     "skills": {
       "atk": 1,
       "def": 175,
@@ -123388,10 +124833,12 @@
     "version": "",
     "image": "Void Rift.png",
     "level": 138,
-    "speed": 0,
-    "style": null,
-    "size": 0,
-    "max_hit": 0,
+    "speed": -1,
+    "style": [
+      "Does not attack"
+    ],
+    "size": 1,
+    "max_hit": "Does not attack",
     "skills": {
       "atk": 1,
       "def": 175,
@@ -123434,17 +124881,19 @@
     "version": "",
     "image": "Void Siphon.png",
     "level": 138,
-    "speed": 0,
-    "style": null,
+    "speed": -1,
+    "style": [
+      "Does not attack"
+    ],
     "size": 1,
-    "max_hit": 0,
+    "max_hit": "Does not attack",
     "skills": {
-      "atk": 0,
+      "atk": 1,
       "def": 175,
       "hp": 44,
       "magic": 300,
-      "ranged": 0,
-      "str": 0
+      "ranged": 1,
+      "str": 1
     },
     "offensive": {
       "atk": 0,
@@ -129539,7 +130988,7 @@
     "skills": {
       "atk": 250,
       "def": 170,
-      "hp": 2600,
+      "hp": 2450,
       "magic": 350,
       "ranged": 220,
       "str": 225
@@ -129672,7 +131121,7 @@
     "level": 1238,
     "speed": 8,
     "style": [
-      "Melee (Slash)",
+      "Slash",
       "Ranged",
       "Magic"
     ],
@@ -129724,7 +131173,7 @@
     "level": 1238,
     "speed": 7,
     "style": [
-      "Melee (Slash)",
+      "Slash",
       "Ranged",
       "Magic"
     ],
@@ -137167,6 +138616,56 @@
     "name": "Zombie",
     "version": "Level 24, 9",
     "image": "Zombie (Level 24, 10).png",
+    "level": 24,
+    "speed": 5,
+    "style": [
+      "Slash"
+    ],
+    "size": 1,
+    "max_hit": "3",
+    "skills": {
+      "atk": 19,
+      "def": 16,
+      "hp": 30,
+      "magic": 1,
+      "ranged": 1,
+      "str": 21
+    },
+    "offensive": {
+      "atk": 5,
+      "magic": 0,
+      "magic_str": 0,
+      "ranged": 0,
+      "ranged_str": 0,
+      "str": 7
+    },
+    "defensive": {
+      "flat_armour": 0,
+      "crush": 12,
+      "magic": 10,
+      "heavy": 11,
+      "standard": 11,
+      "light": 11,
+      "slash": 8,
+      "stab": 9
+    },
+    "attributes": [
+      "undead"
+    ],
+    "immunities": {
+      "burn": null
+    },
+    "is_slayer_monster": true,
+    "weakness": {
+      "element": "fire",
+      "severity": 50
+    }
+  },
+  {
+    "id": 53,
+    "name": "Zombie",
+    "version": "Level 24, unused",
+    "image": "Zombie (Level 24, unused).png",
     "level": 24,
     "speed": 5,
     "style": [
