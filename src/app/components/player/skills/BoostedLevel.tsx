@@ -14,7 +14,7 @@ const BoostedLevel: React.FC<BoostedLevelProps> = observer(({ id, name, field })
   const player = usePlayer();
   const level = player.skills[field] + player.boosts[field];
 
-  if (field !== 'hp') {
+  if (field !== 'hp' && field !== 'prayer') {
     return (
       <span title={`Your current ${name} level`}>
         {level}
@@ -29,7 +29,7 @@ const BoostedLevel: React.FC<BoostedLevelProps> = observer(({ id, name, field })
         className="form-control w-full"
         id={id}
         required
-        min={1}
+        min={field === 'prayer' ? 0 : 1}
         max={255}
         title={`Your current ${name} level`}
         value={level}
