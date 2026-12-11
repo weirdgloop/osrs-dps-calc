@@ -3,20 +3,25 @@ import {
 } from '@/lib/HitDist';
 import { sum } from 'd3-array';
 
-const generateTotals = (accRoll: number, totalRolls: number, acc: number, max: number, highOffset: number): [chance: number, low: number, high: number] => {
+const rollAcc = (roll: number, acc: number, guaranteeSecondRoll: boolean) => (guaranteeSecondRoll && roll === 1 ? 1 : acc);
+
+const generateTotals = (accRoll: number, totalRolls: number, acc: number, max: number, highOffset: number, guaranteeSecondRoll = false): [chance: number, low: number, high: number] => {
   const low = Math.trunc(max * (totalRolls - accRoll) / 4);
   const high = max + low + highOffset;
-  const chancePreviousRollsFail = (1 - acc) ** accRoll;
-  const chanceThisRollPasses = chancePreviousRollsFail * acc;
+  let chancePreviousRollsFail = 1;
+  for (let roll = 0; roll < accRoll; roll++) {
+    chancePreviousRollsFail *= 1 - rollAcc(roll, acc, guaranteeSecondRoll);
+  }
+  const chanceThisRollPasses = chancePreviousRollsFail * rollAcc(accRoll, acc, guaranteeSecondRoll);
   const chancePerDmg = chanceThisRollPasses / (high - low + 1);
 
   return [chancePerDmg, low, high];
 };
 
-export const dClawDist = (acc: number, max: number): AttackDistribution => {
+export const dClawDist = (acc: number, max: number, guaranteeSecondRoll = false): AttackDistribution => {
   const dist = new HitDistribution([]);
   for (let accRoll = 0; accRoll < 4; accRoll++) {
-    const [chancePerDmg, low, high] = generateTotals(accRoll, 4, acc, max, -1);
+    const [chancePerDmg, low, high] = generateTotals(accRoll, 4, acc, max, -1, guaranteeSecondRoll);
     for (let dmg = low; dmg <= high; dmg++) {
       switch (accRoll) {
         case 0:
@@ -58,7 +63,10 @@ export const dClawDist = (acc: number, max: number): AttackDistribution => {
     }
   }
 
-  const chanceAllFail = (1 - acc) ** 4;
+  let chanceAllFail = 1;
+  for (let roll = 0; roll < 4; roll++) {
+    chanceAllFail *= 1 - rollAcc(roll, acc, guaranteeSecondRoll);
+  }
   dist.addHit(new WeightedHit(chanceAllFail * 2 / 3, [
     new Hitsplat(1, false),
     new Hitsplat(1, false),
@@ -74,10 +82,10 @@ export const dClawDist = (acc: number, max: number): AttackDistribution => {
   return new AttackDistribution([dist]);
 };
 
-export const burningClawSpec = (acc: number, max: number): AttackDistribution => {
+export const burningClawSpec = (acc: number, max: number, guaranteeSecondRoll = false): AttackDistribution => {
   const dist = new HitDistribution([]);
   for (let accRoll = 0; accRoll < 3; accRoll++) {
-    const [chancePerDmg, low, high] = generateTotals(accRoll, 3, acc, max, 0);
+    const [chancePerDmg, low, high] = generateTotals(accRoll, 3, acc, max, 0, guaranteeSecondRoll);
     for (let dmg = low; dmg <= high; dmg++) {
       switch (accRoll) {
         case 0:
@@ -107,7 +115,10 @@ export const burningClawSpec = (acc: number, max: number): AttackDistribution =>
     }
   }
 
-  const chanceAllFail = (1 - acc) ** 3;
+  let chanceAllFail = 1;
+  for (let roll = 0; roll < 3; roll++) {
+    chanceAllFail *= 1 - rollAcc(roll, acc, guaranteeSecondRoll);
+  }
   dist.addHit(new WeightedHit(chanceAllFail / 5, [
     Hitsplat.INACCURATE,
     Hitsplat.INACCURATE,
@@ -155,13 +166,16 @@ export const BURN_EXPECTED = [0, 1, 2].map((accRoll) => sum(BURN_MATRIX, (row) =
   return chanceOfRow * damage;
 }));
 
-export const burningClawDoT = (acc: number): number => {
+export const burningClawDoT = (acc: number, guaranteeSecondRoll = false): number => {
   // 10 damage burn x3 hitsplats, 15/30/45% chance per splat dependent on which roll hits
   let accumulator = 0;
 
   for (let accRoll = 0; accRoll < 3; accRoll++) {
-    const prevRollsFail = (1 - acc) ** accRoll;
-    const thisRollHits = prevRollsFail * acc;
+    let prevRollsFail = 1;
+    for (let roll = 0; roll < accRoll; roll++) {
+      prevRollsFail *= 1 - rollAcc(roll, acc, guaranteeSecondRoll);
+    }
+    const thisRollHits = prevRollsFail * rollAcc(accRoll, acc, guaranteeSecondRoll);
 
     accumulator += thisRollHits * BURN_EXPECTED[accRoll];
   }

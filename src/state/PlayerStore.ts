@@ -82,6 +82,7 @@ const createBuffs = (): PlayerBuffs => ({
   fragmentOfWater: false,
   fragmentOfEarth: false,
   fragmentOfFire: false,
+  underSoulflameHorn: false,
 });
 
 /**

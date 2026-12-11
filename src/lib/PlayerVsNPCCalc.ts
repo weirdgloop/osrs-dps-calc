@@ -1391,7 +1391,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     let ret: number = 0;
     if (this.opts.usingSpecialAttack) {
       if (this.wearing(['Bone claws', 'Burning claws']) && !this.isImmuneToNormalBurns()) {
-        ret = burningClawDoT(this.getHitChance());
+        ret = burningClawDoT(this.getHitChance(), this.player.buffs.underSoulflameHorn && this.isUsingMeleeStyle());
       } else if (this.wearing('Scorching bow') && !this.isImmuneToNormalBurns()) {
         ret = this.monster.attributes.includes(MonsterAttribute.DEMON) ? 5 : 1;
       } else if (this.wearing('Arkan blade') && !this.isImmuneToNormalBurns()) {
@@ -1501,8 +1501,15 @@ export default class PlayerVsNPCCalc extends BaseCalc {
       ).getHitChance();
     }
 
+    // Entice (Soulflame horn) guarantees the first accuracy roll of the next
+    // melee attack. Claw special attacks are handled in their own dists, where
+    // the second check is guaranteed instead.
+    // https://oldschool.runescape.wiki/w/Soulflame_horn
+    const enticeApplies = this.player.buffs.underSoulflameHorn && this.isUsingMeleeStyle();
+    const firstHitAcc = enticeApplies ? 1 : acc;
+
     // standard linear
-    const standardHitDist = HitDistribution.linear(acc, min, max);
+    const standardHitDist = HitDistribution.linear(firstHitAcc, min, max);
     let dist = new AttackDistribution([standardHitDist]);
 
     // Monsters that always die in one hit no matter what
@@ -1520,13 +1527,13 @@ export default class PlayerVsNPCCalc extends BaseCalc {
       // In-game testing also shows that vampyrebane bonuses are applied on top of this, so we don't
       // want to return the dist early
       dist = new AttackDistribution([
-        HitDistribution.single(acc, [new Hitsplat(effectDmg)]),
+        HitDistribution.single(firstHitAcc, [new Hitsplat(effectDmg)]),
       ]);
     }
 
     if (this.monster.name === 'Respiratory system' && this.isUsingDemonbane()) {
       return new AttackDistribution([
-        HitDistribution.single(acc, [new Hitsplat(this.monster.skills.hp)]),
+        HitDistribution.single(firstHitAcc, [new Hitsplat(this.monster.skills.hp)]),
       ]);
     }
 
@@ -1613,10 +1620,10 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     if (this.opts.usingSpecialAttack) {
       if (this.wearing('Dragon claws')) {
         accurateZeroApplicable = false;
-        dist = dClawDist(acc, max);
+        dist = dClawDist(acc, max, enticeApplies);
       } else if (this.wearing(['Bone claws', 'Burning claws'])) {
         accurateZeroApplicable = false;
-        dist = burningClawSpec(acc, max);
+        dist = burningClawSpec(acc, max, enticeApplies);
       }
     }
 
@@ -1641,7 +1648,13 @@ export default class PlayerVsNPCCalc extends BaseCalc {
       }
 
       if (hitCount !== 1) {
-        dist = new AttackDistribution(Array(hitCount).fill(standardHitDist));
+        // Entice only guarantees the first accuracy roll, so later hits keep the normal accuracy.
+        dist = enticeApplies
+          ? new AttackDistribution([
+            standardHitDist,
+            ...Array(hitCount - 1).fill(HitDistribution.linear(acc, min, max)),
+          ])
+          : new AttackDistribution(Array(hitCount).fill(standardHitDist));
       }
     }
 
@@ -1706,7 +1719,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
       const hits: HitDistribution[] = [];
       for (let i = 0; i < Math.min(Math.max(this.monster.size, 1), 3); i++) {
         const splatMax = Math.trunc(max / (2 ** i));
-        const splatAcc = i === 0 ? acc : baseAccuracy;
+        const splatAcc = i === 0 ? firstHitAcc : baseAccuracy;
         let splatDist = HitDistribution.linear(splatAcc, min, Math.max(min, splatMax));
         if (isMaggotKingMeleePunish && i === 0) {
           splatDist = splatDist.scaleDamage(150, 100);
@@ -1720,7 +1733,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     if (this.isUsingMeleeStyle() && this.wearing('Dual macuahuitl')) {
       const firstMax = Math.trunc(max / 2);
       const secondMax = max - firstMax;
-      let firstHit = new AttackDistribution([HitDistribution.linear(acc, min, Math.max(min, firstMax))]);
+      let firstHit = new AttackDistribution([HitDistribution.linear(firstHitAcc, min, Math.max(min, firstMax))]);
 
       if (isMaggotKingMeleePunish) {
         firstHit = firstHit.scaleDamage(150, 100);
@@ -1748,7 +1761,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     if (this.isUsingMeleeStyle() && this.isWearingTwoHitWeapon()) {
       const firstMax = Math.trunc(max / 2);
       const secondMax = max - firstMax;
-      let firstDist = HitDistribution.linear(acc, min, Math.max(min, firstMax));
+      let firstDist = HitDistribution.linear(firstHitAcc, min, Math.max(min, firstMax));
 
       if (isMaggotKingMeleePunish) {
         firstDist = firstDist.scaleDamage(150, 100);
