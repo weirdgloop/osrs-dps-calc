@@ -2273,7 +2273,11 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     }
 
     const drainResistance = 2 * this.player.bonuses.prayer + 60;
-    const totalPrayerUnits = this.player.skills.prayer * drainResistance;
+    // Prayer points can be drained below the base level (the Abyssal bludgeon
+    // special attack scales with missing prayer points), so duration is based
+    // on the player's current prayer points, not their base prayer level.
+    const currentPrayerPoints = Math.max(0, this.player.skills.prayer + this.player.boosts.prayer);
+    const totalPrayerUnits = currentPrayerPoints * drainResistance;
 
     return Math.ceil(totalPrayerUnits / drain);
   }
