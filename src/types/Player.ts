@@ -152,6 +152,12 @@ export interface Player extends EquipmentStats {
     fragmentOfWater: boolean;
     fragmentOfEarth: boolean;
     fragmentOfFire: boolean;
+    /**
+     * Whether the player is under the effect of a Soulflame horn's special attack
+     * (Entice): their next melee attack is guaranteed to hit.
+     * @see https://oldschool.runescape.wiki/w/Soulflame_horn
+     */
+    underSoulflameHorn: boolean;
   };
   spell: Spell | null;
 }

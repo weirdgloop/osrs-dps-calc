@@ -4,6 +4,7 @@ import skull from '@/public/img/misc/skull.webp';
 import diary from '@/public/img/misc/diary.png';
 import forinthry_surge from '@/public/img/misc/forinthry_surge.webp';
 import soulreaper_axe from '@/public/img/misc/soulreaper_axe.png';
+import soulflame_horn from '@/public/img/misc/soulflame_horn.png';
 import ba_attacker from '@/public/img/misc/ba_attacker.webp';
 import chinchompa from '@/public/img/misc/chinchompa.png';
 import BuffToggle from '@/app/components/player/buffs/BuffToggle';
@@ -35,6 +36,12 @@ const ExtraOptions: React.FC = () => (
         icon={<img src={diary.src} width={18} className="inline-block" alt="" />}
         label="Kandarin Hard Diary"
         help="10% activation chance increase to enchanted bolts."
+      />
+      <BuffToggle
+        buff="underSoulflameHorn"
+        icon={<img src={soulflame_horn.src} width={18} className="inline-block" alt="" />}
+        label="Under Soulflame horn effect"
+        help="Your next melee attack is guaranteed to hit. Dragon and burning claws guarantee the second accuracy check instead of the first."
       />
       <BuffNumberInput
         buff="soulreaperStacks"
