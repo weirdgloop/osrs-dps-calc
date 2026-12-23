@@ -110,19 +110,26 @@ export const onyxBolts: BoltTransformer = (ctx) => {
   };
 };
 
-export const rubyBolts: BoltTransformer = (ctx) => {
-  const { zcb, spec, monster } = ctx;
-  const chance = 0.06 * kandarinFactor(ctx);
+/**
+ * Damage dealt when the ruby bolt effect activates: a percentage of the monster's current hp, up to a cap.
+ */
+export const rubyBoltDamage = (monster: Monster, zcb: boolean): number => {
   let cap;
 
-  if (INFINITE_HEALTH_MONSTERS.includes(ctx.monster.id)) {
+  if (INFINITE_HEALTH_MONSTERS.includes(monster.id)) {
     cap = zcb ? 66 : 60;
   } else {
     cap = zcb ? 110 : 100;
   }
 
   const effectDmg = Math.trunc(monster.inputs.monsterCurrentHp * (zcb ? 22 : 20) / 100);
-  const effectHit = HitDistribution.single(1.0, [new Hitsplat(Math.min(cap, effectDmg))]);
+  return Math.min(cap, effectDmg);
+};
+
+export const rubyBolts: BoltTransformer = (ctx) => {
+  const { zcb, spec, monster } = ctx;
+  const chance = 0.06 * kandarinFactor(ctx);
+  const effectHit = HitDistribution.single(1.0, [new Hitsplat(rubyBoltDamage(monster, zcb))]);
 
   return (h) => {
     if (h.accurate && zcb && spec) {
