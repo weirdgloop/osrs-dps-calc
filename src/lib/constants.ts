@@ -122,7 +122,7 @@ export const TOB_MONSTER_IDS = [
   10828, 10829, // maiden crab + blood spawn
   10813, // bloat
   10791, 10792, 10793, 10794, 10795, 10796, 10797, 10798, 10799, 10800, 10801, 10802, // nylos
-  10804, 10805, 10806, // nylo demi-boss
+  10803, 10804, 10805, 10806, // nylo demi-boss
   10808, 10809, 10810, // nylo boss
   // sote is above
   10770, 10771, 10772, // xarpus (i think there's an extra one here because of its different p3 behaviour?)
