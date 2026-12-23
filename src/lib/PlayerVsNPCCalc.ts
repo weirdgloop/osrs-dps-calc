@@ -63,6 +63,7 @@ import {
   USES_DEFENCE_LEVEL_FOR_MAGIC_DEFENCE_NPC_IDS,
   VERZIK_P1_IDS,
   VESPULA_IDS,
+  XARTH_DOUSED_CORPSE_ID,
   YAMA_VOID_FLARE_IDS,
   ZULRAH_IDS,
 } from '@/lib/constants';
@@ -1249,6 +1250,20 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     return hitChance;
   }
 
+  /**
+   * Doused Xarth corpses always take max hits from crush melee and light ranged attacks.
+   * @see https://oldschool.runescape.wiki/w/Corpse_(Xarth)
+   */
+  private isDousedCorpseMaxHit(): boolean {
+    if (this.monster.id !== XARTH_DOUSED_CORPSE_ID) {
+      return false;
+    }
+
+    const { style, equipment: { weapon } } = this.player;
+    return style.type === 'crush'
+      || (style.type === 'ranged' && !!weapon && getRangedDamageType(weapon.category) === 'light');
+  }
+
   public getHitChance() {
     if (this.opts.overrides?.accuracy) {
       return this.track(DetailKey.PLAYER_ACCURACY_FINAL, this.opts.overrides.accuracy);
@@ -1304,6 +1319,9 @@ export default class PlayerVsNPCCalc extends BaseCalc {
       return this.track(DetailKey.PLAYER_ACCURACY_FINAL, 1.0);
     }
     if (this.isUsingMeleeStyle() && ALWAYS_MAX_HIT_MONSTERS.melee.includes(this.monster.id)) {
+      return this.track(DetailKey.PLAYER_ACCURACY_FINAL, 1.0);
+    }
+    if (this.isDousedCorpseMaxHit()) {
       return this.track(DetailKey.PLAYER_ACCURACY_FINAL, 1.0);
     }
 
@@ -1979,7 +1997,8 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     // monsters that are always max hit no matter what
     if ((this.player.style.type === 'magic' && ALWAYS_MAX_HIT_MONSTERS.magic.includes(this.monster.id))
           || (this.isUsingMeleeStyle() && ALWAYS_MAX_HIT_MONSTERS.melee.includes(this.monster.id))
-          || (this.player.style.type === 'ranged' && ALWAYS_MAX_HIT_MONSTERS.ranged.includes(this.monster.id))) {
+          || (this.player.style.type === 'ranged' && ALWAYS_MAX_HIT_MONSTERS.ranged.includes(this.monster.id))
+          || this.isDousedCorpseMaxHit()) {
       if (YAMA_VOID_FLARE_IDS.includes(this.monster.id) && this.player.buffs.markOfDarknessSpell && this.player.spell?.name.includes('Demonbane')) {
         const demonbaneFactor = this.wearing('Purging staff') ? 50 : 25;
         return new AttackDistribution([HitDistribution.single(1.0, [new Hitsplat(max + Math.trunc(Math.trunc(max * demonbaneFactor / 100) * this.demonbaneVulnerability() / 100))])]);
