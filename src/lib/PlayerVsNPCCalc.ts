@@ -25,7 +25,6 @@ import { PrayerData, PrayerMap } from '@/enums/Prayer';
 import { isVampyre, MonsterAttribute } from '@/enums/MonsterAttribute';
 import {
   ABYSSAL_SIRE_TRANSITION_IDS,
-  ALWAYS_MAX_HIT_MONSTERS,
   BA_ATTACKER_MONSTERS,
   BORK_IDS,
   DOOM_OF_MOKHAIOTL_IDS,
@@ -63,6 +62,8 @@ import {
   USES_DEFENCE_LEVEL_FOR_MAGIC_DEFENCE_NPC_IDS,
   VERZIK_P1_IDS,
   VESPULA_IDS,
+  XARTH_CORPSE_ID,
+  XARTH_DOUSED_CORPSE_ID,
   YAMA_VOID_FLARE_IDS,
   ZULRAH_IDS,
 } from '@/lib/constants';
@@ -1119,6 +1120,11 @@ export default class PlayerVsNPCCalc extends BaseCalc {
       maxHit = this.trackFactor(DetailKey.MAX_HIT_GLYPHIC, maxHit, this.getGlyphicAttenuationFactor());
     }
 
+    if (this.monster.id === XARTH_CORPSE_ID && this.getSpellement() === 'water'
+      || this.monster.id === XARTH_DOUSED_CORPSE_ID && this.getSpellement() === 'fire') {
+      minHit = this.trackFactor(DetailKey.MIN_HIT_XARTH_CORPSE, maxHit, [2, 5]);
+    }
+
     return [minHit, maxHit];
   }
 
@@ -1295,13 +1301,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
       return this.track(DetailKey.PLAYER_ACCURACY_FINAL, 1.0);
     }
 
-    if (this.player.style.type === 'magic' && ALWAYS_MAX_HIT_MONSTERS.magic.includes(this.monster.id)) {
-      return this.track(DetailKey.PLAYER_ACCURACY_FINAL, 1.0);
-    }
-    if (this.player.style.type === 'ranged' && ALWAYS_MAX_HIT_MONSTERS.ranged.includes(this.monster.id)) {
-      return this.track(DetailKey.PLAYER_ACCURACY_FINAL, 1.0);
-    }
-    if (this.isUsingMeleeStyle() && ALWAYS_MAX_HIT_MONSTERS.melee.includes(this.monster.id)) {
+    if (this.alwaysMaxHits()) {
       return this.track(DetailKey.PLAYER_ACCURACY_FINAL, 1.0);
     }
 
@@ -1975,9 +1975,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     }
 
     // monsters that are always max hit no matter what
-    if ((this.player.style.type === 'magic' && ALWAYS_MAX_HIT_MONSTERS.magic.includes(this.monster.id))
-          || (this.isUsingMeleeStyle() && ALWAYS_MAX_HIT_MONSTERS.melee.includes(this.monster.id))
-          || (this.player.style.type === 'ranged' && ALWAYS_MAX_HIT_MONSTERS.ranged.includes(this.monster.id))) {
+    if (this.alwaysMaxHits()) {
       if (YAMA_VOID_FLARE_IDS.includes(this.monster.id) && this.player.buffs.markOfDarknessSpell && this.player.spell?.name.includes('Demonbane')) {
         const demonbaneFactor = this.wearing('Purging staff') ? 50 : 25;
         return new AttackDistribution([HitDistribution.single(1.0, [new Hitsplat(max + Math.trunc(Math.trunc(max * demonbaneFactor / 100) * this.demonbaneVulnerability() / 100))])]);

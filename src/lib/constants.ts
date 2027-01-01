@@ -586,6 +586,8 @@ export const TANGLEFOOT_IDS = [5848, 5853, 5854, 6291, 6353];
 
 export const XARTH_CORPSE_ID = 16687;
 
+export const XARTH_DOUSED_CORPSE_ID = 16688;
+
 export const FREEZE_THRESHOLD_NPCS: { [npcId: number]: number } = {
   10820: 140, // Nylocas Matomenos (maiden, entry)
   8366: 140, // Nylocas Matomenos (maiden, normal)

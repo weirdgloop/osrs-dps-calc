@@ -6,11 +6,13 @@ import {
 import UserIssueType from '@/enums/UserIssueType';
 import { MonsterAttribute } from '@/enums/MonsterAttribute';
 import {
+  ALWAYS_MAX_HIT_MONSTERS,
   CAST_STANCES,
   DREADNOTH_JELLY_ID,
   ICE_DEMON_IDS,
   IMMUNE_TO_BURN_DAMAGE_NPC_IDS,
   XARTH_CORPSE_ID,
+  XARTH_DOUSED_CORPSE_ID,
   YAMA_IDS,
   YAMA_VOID_FLARE_IDS,
 } from '@/lib/constants';
@@ -20,7 +22,7 @@ import { Factor } from '@/lib/Math';
 import { scaleMonster } from '@/lib/MonsterScaling';
 import { getCombatStylesForCategory, isDefined } from '@/utils';
 import { EquipmentCategory } from '@/enums/EquipmentCategory';
-import { getRangedDamageType } from '@/types/PlayerCombatStyle';
+import { PlayerDamageType, getRangedDamageType } from '@/types/PlayerCombatStyle';
 import { AttackDistribution, HitDistribution } from '@/lib/HitDist';
 import { isFreezeSpell, Spellement } from '@/types/Spell';
 
@@ -232,6 +234,17 @@ export default class BaseCalc {
    */
   protected isUsingMeleeStyle(): boolean {
     return ['slash', 'crush', 'stab'].includes(this.player.style.type || '');
+  }
+
+  /**
+   * Returns the type of damage the player is currently using, with ranged being broken
+   * down into light/standard/heavy/mixed and melee into stab/slash/crush.
+   */
+  protected getPlayerDamageType(): PlayerDamageType {
+    const { type } = this.player.style;
+    return type === 'ranged'
+      ? getRangedDamageType(this.player.equipment.weapon!.category)
+      : type;
   }
 
   /**
@@ -680,13 +693,11 @@ export default class BaseCalc {
       return false;
     }
 
-    switch (this.player.style.type) {
+    switch (this.getPlayerDamageType()) {
       case 'magic':
         return isDefined(this.player.spell);
 
-      case 'ranged':
-        return getRangedDamageType(this.player.equipment.weapon!.category) === 'heavy';
-
+      case 'heavy':
       case 'crush':
         return true;
 
@@ -724,6 +735,18 @@ export default class BaseCalc {
     return this.player.style.type === 'magic'
       && (isFreezeSpell(this.player.spell)
       || (this.monster.id === XARTH_CORPSE_ID && this.getSpellement() === 'water'));
+  }
+
+  protected alwaysMaxHits(): boolean {
+    const damageType = this.getPlayerDamageType();
+    return damageType === 'magic' && ALWAYS_MAX_HIT_MONSTERS.magic.includes(this.monster.id)
+      || this.isUsingMeleeStyle() && ALWAYS_MAX_HIT_MONSTERS.melee.includes(this.monster.id)
+      || this.player.style.type === 'ranged' && ALWAYS_MAX_HIT_MONSTERS.ranged.includes(this.monster.id)
+      // There seems to be a hard threshold for light ranged to get max hits on doused Xarth corpses, as +22 ranged attack bonus
+      // has guaranteed max hits while +21 does not. Ranged level and prayers do not affect the threshold. Crush doesn't have a
+      // threshold, or if it does, it's below -13.
+      || this.monster.id === XARTH_DOUSED_CORPSE_ID
+        && (damageType === 'crush' || (damageType === 'light' && this.player.offensive.ranged >= 22));
   }
 
   protected addIssue(type: UserIssueType, message: string) {
