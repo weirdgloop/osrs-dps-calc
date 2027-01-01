@@ -67,4 +67,24 @@ describe('getPrayerTicks', () => {
     expect(calc.getPrayerTicks()).toBe(372);
     expect(calc.getPrayerDuration()).toBeCloseTo(223.2);
   });
+
+  test('drained prayer points reduce the ticks prayers can be maintained', () => {
+    const m = getTestMonster('Abyssal demon', 'Standard');
+    const p = getTestPlayer(m, {
+      bonuses: {
+        prayer: 0,
+      },
+      // 99 prayer level with 49 points currently drained: 50 points remain.
+      boosts: {
+        prayer: -49,
+      },
+      prayers: [
+        Prayer.PIETY,
+      ],
+    });
+    const calc = new PlayerVsNPCCalc(p, m);
+
+    expect(calc.getPrayerTicks()).toBe(125);
+    expect(calc.getPrayerDuration()).toBeCloseTo(75);
+  });
 });
