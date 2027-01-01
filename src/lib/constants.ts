@@ -326,6 +326,7 @@ export const USES_DEFENCE_LEVEL_FOR_MAGIC_DEFENCE_NPC_IDS = [
   ...FRAGMENT_OF_SEREN_IDS,
   11709, 11712, // baboon brawler
   9118, // rabbit (prifddinas)
+  16684, // Xarth
 ];
 
 /**

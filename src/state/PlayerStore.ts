@@ -220,7 +220,7 @@ export class PlayerStore implements Player {
 
   setSkills(skills: Partial<PlayerSkills>) {
     Object.assign(this.skills, skills);
-    this.discardNonHpBoostOverrides();
+    this.discardTransientBoostOverrides();
   }
 
   async fetchSkills(username: string) {
@@ -241,7 +241,7 @@ export class PlayerStore implements Player {
     this.buffs.potions = potions.includes(potion)
       ? potions.filter((p) => p !== potion)
       : [...potions, potion];
-    this.discardNonHpBoostOverrides();
+    this.discardTransientBoostOverrides();
   }
 
   togglePrayer(prayer: Prayer) {
@@ -296,9 +296,12 @@ export class PlayerStore implements Player {
     this.manualBonuses = null;
   }
 
-  private discardNonHpBoostOverrides() {
-    const { hp } = this.boostOverrides;
-    this.boostOverrides = hp === undefined ? {} : { hp };
+  private discardTransientBoostOverrides() {
+    const { hp, prayer } = this.boostOverrides;
+    this.boostOverrides = {
+      ...(hp === undefined ? {} : { hp }),
+      ...(prayer === undefined ? {} : { prayer }),
+    };
   }
 
   update(patch: PlayerPatch) {

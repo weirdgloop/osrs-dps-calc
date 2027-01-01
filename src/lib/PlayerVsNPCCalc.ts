@@ -817,7 +817,7 @@ export default class PlayerVsNPCCalc extends BaseCalc {
 
     if (this.opts.usingSpecialAttack) {
       if (this.wearing('Dark bow')) {
-        const descentOfDragons = this.wearing('Dragon arrow');
+        const descentOfDragons = this.wearing(['Dragon arrow', 'Dragon fire arrow', 'Seeking dragon arrow']);
         minHit = this.track(DetailKey.MIN_HIT_SPEC, descentOfDragons ? 8 : 5);
         const dmgFactor = descentOfDragons ? 15 : 13;
         maxHit = this.trackFactor(DetailKey.MAX_HIT_SPEC, maxHit, [dmgFactor, 10]);
@@ -1021,10 +1021,6 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     }
     this.track(DetailKey.MAX_HIT_BASE, maxHit);
 
-    if (this.opts.usingSpecialAttack && this.wearing('Eye of Ayak')) {
-      maxHit = this.trackFactor(DetailKey.MAX_HIT_SPEC, maxHit, [13, 10]);
-    }
-
     if (this.wearing('Chaos gauntlets') && spell?.name.toLowerCase()
       .includes('bolt')) {
       maxHit += 3;
@@ -1087,6 +1083,8 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     if (this.opts.usingSpecialAttack) {
       if (this.isWearingAccursedSceptre()) {
         maxHit = this.trackFactor(DetailKey.MAX_HIT_SPEC, maxHit, [3, 2]);
+      } else if (this.wearing('Eye of Ayak')) {
+        maxHit = this.trackFactor(DetailKey.MAX_HIT_SPEC, maxHit, [13, 10]);
       } else if (this.wearing("Zorya's tome")) {
         maxHit = this.trackFactor(DetailKey.MAX_HIT_SPEC, maxHit, [160, 100]);
       }
@@ -2273,7 +2271,11 @@ export default class PlayerVsNPCCalc extends BaseCalc {
     }
 
     const drainResistance = 2 * this.player.bonuses.prayer + 60;
-    const totalPrayerUnits = this.player.skills.prayer * drainResistance;
+    // Prayer points can be drained below the base level (the Abyssal bludgeon
+    // special attack scales with missing prayer points), so duration is based
+    // on the player's current prayer points, not their base prayer level.
+    const currentPrayerPoints = Math.max(0, this.player.skills.prayer + this.player.boosts.prayer);
+    const totalPrayerUnits = currentPrayerPoints * drainResistance;
 
     return Math.ceil(totalPrayerUnits / drain);
   }
