@@ -11,6 +11,7 @@ import {
   DREADNOTH_JELLY_ID,
   ICE_DEMON_IDS,
   IMMUNE_TO_BURN_DAMAGE_NPC_IDS,
+  P2_WARDEN_IDS,
   XARTH_CORPSE_ID,
   XARTH_DOUSED_CORPSE_ID,
   YAMA_IDS,
@@ -729,6 +730,12 @@ export default class BaseCalc {
       && this.player.equipment.weapon?.version === 'Charged'
       && this.player.style.name !== 'Smash'
       && this.isUsingMeleeStyle();
+  }
+
+  protected getsEnchantedBoltEffects(): boolean {
+    return this.player.style.type === 'ranged'
+      && this.player.equipment.weapon?.category === EquipmentCategory.CROSSBOW
+      && !P2_WARDEN_IDS.includes(this.monster.id);
   }
 
   protected isUsingFreeze(): boolean {
