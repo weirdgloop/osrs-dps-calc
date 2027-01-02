@@ -44,6 +44,8 @@ export function getRangedDamageType(category: EquipmentCategory): RangedDamageTy
   }
 }
 
+export type PlayerDamageType = Exclude<CombatStyleType, 'ranged'> | RangedDamageType;
+
 export type CombatStyleStance =
   null |
   'Accurate' |
