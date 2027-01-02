@@ -734,7 +734,8 @@ export default class BaseCalc {
   protected isUsingFreeze(): boolean {
     return this.player.style.type === 'magic'
       && (isFreezeSpell(this.player.spell)
-      || (this.monster.id === XARTH_CORPSE_ID && this.getSpellement() === 'water'));
+      || (this.monster.id === XARTH_CORPSE_ID && this.getSpellement() === 'water')
+      || (this.monster.id === XARTH_DOUSED_CORPSE_ID && this.getSpellement() === 'fire'));
   }
 
   protected alwaysMaxHits(): boolean {

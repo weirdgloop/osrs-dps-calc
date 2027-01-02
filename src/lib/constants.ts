@@ -596,4 +596,5 @@ export const FREEZE_THRESHOLD_NPCS: { [npcId: number]: number } = {
   12815: 140, // Fremennik warband seer
   12816: 140, // Fremennik warband berserker
   [XARTH_CORPSE_ID]: 75, // Xarth corpse
+  [XARTH_DOUSED_CORPSE_ID]: 75, // Xarth corpse (doused)
 };
